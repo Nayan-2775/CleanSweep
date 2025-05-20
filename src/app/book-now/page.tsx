@@ -19,10 +19,7 @@ import { useSearchParams } from 'next/navigation';
 import { cn } from '@/lib/utils';
 
 
-export const metadata = {
-  title: 'Book Your Cleaning - CleanSweep Services',
-  description: 'Schedule your professional cleaning service with CleanSweep easily online.',
-};
+// Removed metadata export as it's not allowed in client components
 
 const bookingFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
