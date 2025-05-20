@@ -13,10 +13,7 @@ import { Loader2, Mail, Phone, MapPin } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 
-export const metadata = {
-  title: 'Contact Us - CleanSweep Services',
-  description: 'Get in touch with CleanSweep Services. We are here to answer your questions and help you book your cleaning service.',
-};
+// Removed metadata export as it's not allowed in client components
 
 const contactFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
