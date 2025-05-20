@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { Menu, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from '@/components/ui/sheet'; // Added SheetTitle
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 
@@ -75,10 +75,12 @@ export default function Header() {
               <SheetContent side="right" className="w-full max-w-xs bg-background p-6">
                 <div className="flex flex-col h-full">
                   <div className="flex justify-between items-center mb-8">
-                     <Link href="/" className="flex items-center gap-2 text-xl font-bold text-primary" onClick={() => setIsMobileMenuOpen(false)}>
-                        <Sparkles className="h-7 w-7" />
-                        <span>CleanSweep</span>
-                      </Link>
+                     <SheetTitle asChild>
+                        <Link href="/" className="flex items-center gap-2 text-xl font-bold text-primary" onClick={() => setIsMobileMenuOpen(false)}>
+                            <Sparkles className="h-7 w-7" />
+                            <span>CleanSweep</span>
+                        </Link>
+                     </SheetTitle>
                     <SheetClose asChild>
                        <Button variant="ghost" size="icon">
                         <X className="h-6 w-6" />
