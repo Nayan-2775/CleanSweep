@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { HomeIcon, BriefcaseIcon, LayersIcon, SparklesIcon, CheckSquare, Move, PaintRoller, Wrench, Grid } from 'lucide-react';
 
 export const metadata = {
-  title: 'Our Services - CleanSweep Services',
-  description: 'Explore the range of professional cleaning, maintenance, and home improvement services offered by CleanSweep.',
+  title: 'Our Services - CleanSweep Home Services',
+  description: 'Explore the range of professional cleaning, maintenance, and home improvement services offered by CleanSweep Home Services.',
 };
 
 const serviceDetails = [
@@ -96,7 +96,7 @@ export default function ServicesPage() {
     <div className="py-12 md:py-20 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <section className="text-center mb-16">
-          <h1 className="text-4xl sm:text-5xl font-bold text-primary mb-4">Our Services</h1>
+          <h1 className="text-4xl sm:text-5xl font-bold text-primary mb-4">Our Home Services</h1>
           <p className="text-lg sm:text-xl text-foreground/80 max-w-3xl mx-auto">
             Discover our comprehensive range of professional cleaning, maintenance, and home improvement solutions designed to meet your every need.
           </p>
@@ -129,7 +129,7 @@ export default function ServicesPage() {
                   ))}
                 </ul>
                 <Button size="lg" asChild className="rounded-full shadow-md hover:shadow-lg transition-shadow">
-                  <Link href={`/book-now?service=${service.id}`}>Book {service.title}</Link>
+                  <Link href={`/book-now?service=${service.id}`}>{service.title === "Commercial Cleaning" ? "Get Commercial Quote" : `Book ${service.title}`}</Link>
                 </Button>
               </div>
             </section>
@@ -139,7 +139,7 @@ export default function ServicesPage() {
         <section className="text-center mt-20 py-12 bg-primary/10 rounded-xl">
           <h2 className="text-3xl font-semibold text-foreground mb-6">Ready for a Better Space?</h2>
           <p className="text-lg text-foreground/70 max-w-xl mx-auto mb-8">
-            Let CleanSweep take care of the hard work so you can focus on what matters most.
+            Let CleanSweep Home Services take care of the hard work so you can focus on what matters most.
           </p>
           <Button size="xl" asChild className="rounded-full text-lg px-10 py-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
             <Link href="/book-now">Get Your Free Quote Today</Link>

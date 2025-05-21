@@ -15,7 +15,7 @@ export default function Footer() {
               <span>CleanSweep</span>
             </Link>
             <p className="text-sm">
-              Your trusted partner for professional cleaning services. We make your space shine!
+              Your trusted partner for professional home services. We make your space shine and function beautifully!
             </p>
           </div>
           <div>
@@ -50,7 +50,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t border-border pt-8 text-center text-sm text-foreground/60">
-          <p>&copy; {currentYear} CleanSweep Services. All rights reserved.</p>
+          <p>&copy; {currentYear} CleanSweep Home Services. All rights reserved.</p>
         </div>
       </div>
     </footer>

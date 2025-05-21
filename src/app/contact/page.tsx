@@ -13,8 +13,6 @@ import { Loader2, Mail, Phone, MapPin } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 
-// Removed metadata export as it's not allowed in client components
-
 const contactFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
   email: z.string().email("Invalid email address."),
@@ -59,7 +57,7 @@ export default function ContactPage() {
         <section className="text-center mb-16">
           <h1 className="text-4xl sm:text-5xl font-bold text-primary mb-4">Get In Touch</h1>
           <p className="text-lg sm:text-xl text-foreground/80 max-w-3xl mx-auto">
-            We're here to help! Whether you have questions, need a custom quote, or want to provide feedback, feel free to reach out.
+            We're here to help! Whether you have questions about our cleaning or home improvement services, need a custom quote, or want to provide feedback, feel free to reach out.
           </p>
         </section>
 
@@ -92,7 +90,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <Label htmlFor="message">Message</Label>
-                  <Textarea id="message" {...form.register('message')} rows={5} className="mt-1 rounded-md shadow-sm" />
+                  <Textarea id="message" {...form.register('message')} rows={5} className="mt-1 rounded-md shadow-sm" placeholder="Let us know what service you're interested in, or any questions you have."/>
                   {form.formState.errors.message && <p className="text-sm text-destructive mt-1">{form.formState.errors.message.message}</p>}
                 </div>
                 <Button type="submit" disabled={isLoading} className="w-full rounded-md shadow-md hover:shadow-lg transition-shadow">
@@ -127,7 +125,7 @@ export default function ContactPage() {
                   <Mail className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold">Email Us</h3>
-                    <Link href="mailto:info@cleansweep.com" className="hover:text-primary transition-colors">info@cleansweep.com</Link>
+                    <Link href="mailto:info@cleansweephomeservices.com" className="hover:text-primary transition-colors">info@cleansweephomeservices.com</Link>
                   </div>
                 </div>
               </CardContent>

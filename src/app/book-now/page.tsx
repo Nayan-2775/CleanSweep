@@ -43,7 +43,7 @@ const serviceTypes = [
   "Painting Services",
   "Plumbing Services",
   "Tiles Fitting & Repair",
-  "Custom Cleaning"
+  "Custom Cleaning" // General category for things like Handyman from pricing
 ];
 
 const timeSlots = [
@@ -79,21 +79,27 @@ export default function BookNowPage() {
     const serviceParam = searchParams.get('service');
     let matchedService = '';
 
-    if (planParam) { // From pricing page (e.g., "Standard Clean", "Deep Clean")
-      matchedService = serviceTypes.find(st => st.toLowerCase() === planParam.toLowerCase()) || 
-                       serviceTypes.find(st => planParam.toLowerCase().includes(st.split(" ")[0].toLowerCase())) || 
-                       '';
-    } else if (serviceParam) { // From services page (e.g., "residential", "room-shifting")
-        // Try direct match first for simple titles like "Room Shifting"
-        matchedService = serviceTypes.find(st => st.toLowerCase().replace(/ & /g, ' and ').includes(serviceParam.replace(/-/g, ' ').toLowerCase())) || '';
+    if (planParam) { 
+      // Exact match for planId coming from pricing page
+      matchedService = serviceTypes.find(st => st.toLowerCase() === planParam.toLowerCase()) || '';
+      // Fallback for broader categories like "Handyman Services" plan mapping to "Custom Cleaning"
+      if (!matchedService && planParam.toLowerCase().includes('handyman')) {
+        matchedService = 'Custom Cleaning';
+      } else if (!matchedService) {
+        // Fallback for partial match if plan name is part of a serviceType
+        matchedService = serviceTypes.find(st => planParam.toLowerCase().includes(st.split(" ")[0].toLowerCase())) || '';
+      }
+    } else if (serviceParam) { 
+        matchedService = serviceTypes.find(st => st.toLowerCase().replace(/ & /g, ' and ').replace(/-/g, ' ').includes(serviceParam.replace(/-/g, ' ').toLowerCase())) || '';
         if (!matchedService) {
-          // Fallback for IDs that might map to broader categories like "residential" -> "Standard Clean"
-          // Or "deep-cleaning" -> "Deep Clean"
           if (serviceParam === 'residential') matchedService = 'Standard Clean';
           else if (serviceParam === 'deep-cleaning') matchedService = 'Deep Clean';
           else if (serviceParam === 'specialty-cleaning') matchedService = 'Specialty Cleaning';
+          else if (serviceParam === 'painting') matchedService = 'Painting Services';
+          else if (serviceParam === 'plumbing') matchedService = 'Plumbing Services';
+          else if (serviceParam === 'room-shifting') matchedService = 'Room Shifting';
+          else if (serviceParam === 'tiles-fitting') matchedService = 'Tiles Fitting & Repair';
           else {
-            // General attempt to match serviceParam (ID) with the start of a serviceType
              matchedService = serviceTypes.find(st => serviceParam.toLowerCase().startsWith(st.split(" ")[0].toLowerCase().substring(0,4))) || '';
           }
         }
@@ -102,12 +108,9 @@ export default function BookNowPage() {
     if (matchedService && serviceTypes.includes(matchedService)) {
         form.setValue('serviceType', matchedService);
     } else if (preselectedService) {
-        // Fallback to see if any part of preselectedService matches any part of a serviceType
         const genericMatch = serviceTypes.find(st => st.toLowerCase().includes(preselectedService.toLowerCase()) || preselectedService.toLowerCase().includes(st.toLowerCase().split(" ")[0]))
         if (genericMatch) form.setValue('serviceType', genericMatch)
     }
-
-
   }, [searchParams, form]);
 
 
@@ -130,7 +133,7 @@ export default function BookNowPage() {
         <section className="text-center mb-12">
           <h1 className="text-4xl sm:text-5xl font-bold text-primary mb-4">Book Your Service</h1>
           <p className="text-lg sm:text-xl text-foreground/80 max-w-3xl mx-auto">
-            Schedule your professional cleaning or home service appointment with CleanSweep in just a few easy steps.
+            Schedule your professional cleaning or home service appointment with CleanSweep Home Services in just a few easy steps.
           </p>
         </section>
 

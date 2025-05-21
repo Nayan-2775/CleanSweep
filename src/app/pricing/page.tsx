@@ -1,11 +1,11 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
-import { CheckCircle, Star } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 
 export const metadata = {
-  title: 'Pricing Plans - CleanSweep Services',
-  description: 'Find the perfect cleaning plan for your home or office with CleanSweep Services. Transparent pricing and exceptional value.',
+  title: 'Pricing Plans - CleanSweep Home Services',
+  description: 'Find the perfect plan for your home cleaning, maintenance, or improvement needs with CleanSweep Home Services. Transparent pricing and exceptional value.',
 };
 
 const pricingPlans = [
@@ -20,8 +20,9 @@ const pricingPlans = [
       'Bathroom sanitization',
       'Ideal for regular upkeep',
     ],
-    popular: false,
+    popular: true, // Keep one popular for visual balance
     cta: 'Book Standard Clean',
+    planId: 'Standard Clean'
   },
   {
     name: 'Deep Clean',
@@ -34,8 +35,9 @@ const pricingPlans = [
       'Detailed grout cleaning',
       'Perfect for a thorough refresh',
     ],
-    popular: true,
+    popular: false,
     cta: 'Book Deep Clean',
+    planId: 'Deep Clean'
   },
   {
     name: 'Commercial Clean',
@@ -45,11 +47,53 @@ const pricingPlans = [
       'Customized cleaning schedule',
       'Office & common area cleaning',
       'Restroom sanitization',
-      'Trash & recycling removal',
       'Scalable for any business size',
     ],
     popular: false,
     cta: 'Get a Commercial Quote',
+    planId: 'Commercial Cleaning'
+  },
+  {
+    name: 'Painting Services',
+    price: 'Custom',
+    frequency: 'Per Project',
+    features: [
+      'Interior & exterior painting',
+      'Surface preparation',
+      'Trim and detail work',
+      'Color consultation available',
+    ],
+    popular: false,
+    cta: 'Quote for Painting',
+    planId: 'Painting Services'
+  },
+  {
+    name: 'Plumbing Services',
+    price: 'Custom',
+    frequency: 'Per Job',
+    features: [
+      'Leak repairs, fixture installation',
+      'Drain cleaning, pipe repair',
+      'Emergency services option',
+      'Experienced plumbers',
+    ],
+    popular: false,
+    cta: 'Quote for Plumbing',
+    planId: 'Plumbing Services'
+  },
+  {
+    name: 'Handyman Services', // Broader category for Tiles & Room Shifting
+    price: 'Custom',
+    frequency: 'Per Project/Hour',
+    features: [
+      'Tiles fitting & repair',
+      'Room shifting & furniture assembly',
+      'General repairs & installations',
+      'Custom home tasks',
+    ],
+    popular: false,
+    cta: 'Quote for Handyman Tasks',
+    planId: 'Custom Cleaning' // Maps to Custom Cleaning in booking form for now or a new one
   },
 ];
 
@@ -60,11 +104,11 @@ export default function PricingPage() {
         <section className="text-center mb-16">
           <h1 className="text-4xl sm:text-5xl font-bold text-primary mb-4">Our Pricing Plans</h1>
           <p className="text-lg sm:text-xl text-foreground/80 max-w-3xl mx-auto">
-            Transparent and competitive pricing for all your cleaning needs. Choose a plan that fits your requirements and budget.
+            Transparent and competitive pricing for all your home service needs. Choose a plan or contact us for a custom quote.
           </p>
         </section>
 
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
           {pricingPlans.map((plan) => (
             <Card 
               key={plan.name} 
@@ -92,7 +136,7 @@ export default function PricingPage() {
               </CardContent>
               <CardFooter>
                 <Button size="lg" asChild className="w-full rounded-md shadow-md hover:shadow-lg transition-shadow">
-                  <Link href={`/book-now?plan=${encodeURIComponent(plan.name)}`}>{plan.cta}</Link>
+                  <Link href={`/book-now?plan=${encodeURIComponent(plan.planId)}`}>{plan.cta}</Link>
                 </Button>
               </CardFooter>
             </Card>
@@ -102,7 +146,7 @@ export default function PricingPage() {
         <section className="mt-20 py-12 bg-secondary/10 rounded-xl text-center">
            <h2 className="text-3xl font-semibold text-foreground mb-6">Need a Custom Solution?</h2>
            <p className="text-lg text-foreground/70 max-w-xl mx-auto mb-8">
-             Every space is unique. If our standard plans don't quite fit, contact us for a personalized quote tailored to your specific cleaning requirements.
+             Every space and project is unique. If our standard plans don't quite fit, contact us for a personalized quote tailored to your specific requirements.
            </p>
            <Button size="xl" variant="outline" asChild className="rounded-full text-lg px-10 py-6 shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105 border-primary text-primary hover:bg-primary/10">
              <Link href="/contact">Request a Custom Quote</Link>
@@ -116,13 +160,13 @@ export default function PricingPage() {
               <h3 className="font-semibold text-lg text-foreground">What's included in a standard clean?</h3>
               <p className="text-foreground/70 text-sm">Our standard clean covers all essential areas: dusting, wiping surfaces, vacuuming/mopping, kitchen (countertops, sink, exterior appliances), and bathroom sanitization.</p>
             </div>
-            <div>
-              <h3 className="font-semibold text-lg text-foreground">Are cleaning supplies included?</h3>
-              <p className="text-foreground/70 text-sm">Yes, we bring our own high-quality, eco-friendly cleaning supplies and equipment. If you have specific products you'd like us to use, please let us know.</p>
+             <div>
+              <h3 className="font-semibold text-lg text-foreground">Do you provide supplies for all services?</h3>
+              <p className="text-foreground/70 text-sm">For cleaning, we bring our own high-quality, eco-friendly supplies. For other services like painting or plumbing, materials can be discussed and included in the quote or provided by you.</p>
             </div>
             <div>
               <h3 className="font-semibold text-lg text-foreground">How do I pay for the service?</h3>
-              <p className="text-foreground/70 text-sm">We accept various payment methods, including major credit cards and online payments. Payment is typically processed after the cleaning service is completed.</p>
+              <p className="text-foreground/70 text-sm">We accept various payment methods, including major credit cards and online payments. Payment terms will be discussed and confirmed before service commencement.</p>
             </div>
           </div>
         </section>
