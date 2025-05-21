@@ -1,11 +1,11 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { HomeIcon, BriefcaseIcon, LayersIcon, SprayCan, SparklesIcon, CheckSquare } from 'lucide-react';
+import { HomeIcon, BriefcaseIcon, LayersIcon, SparklesIcon, CheckSquare, Move, PaintRoller, Wrench, Grid } from 'lucide-react';
 
 export const metadata = {
   title: 'Our Services - CleanSweep Services',
-  description: 'Explore the range of professional cleaning services offered by CleanSweep, from residential to commercial and specialized cleaning.',
+  description: 'Explore the range of professional cleaning, maintenance, and home improvement services offered by CleanSweep.',
 };
 
 const serviceDetails = [
@@ -40,7 +40,7 @@ const serviceDetails = [
     imageHint: 'detailed cleaning',
   },
   {
-    id: 'specialty',
+    id: 'specialty-cleaning',
     title: 'Specialty Cleaning',
     icon: <SparklesIcon className="h-12 w-12 text-primary" />,
     shortDescription: 'Custom cleaning solutions for specific needs, such as post-construction cleanup, event cleaning, or upholstery care.',
@@ -48,6 +48,46 @@ const serviceDetails = [
     features: ['Post-Construction Cleaning', 'Event Pre & Post Cleaning', 'Upholstery & Carpet Cleaning', 'Window Washing (Interior/Exterior)', 'Customized Cleaning Plans'],
     image: 'https://placehold.co/800x500.png',
     imageHint: 'special equipment',
+  },
+  {
+    id: 'room-shifting',
+    title: 'Room Shifting',
+    icon: <Move className="h-12 w-12 text-primary" />,
+    shortDescription: 'Efficient and careful room shifting services to help you rearrange your space with ease.',
+    longDescription: 'Whether you\'re reorganizing your home, preparing for a new furniture delivery, or just need help moving heavy items, our room shifting service provides the muscle and care you need. We handle your belongings with utmost respect, ensuring a smooth and stress-free rearrangement.',
+    features: ['Furniture rearrangement', 'Heavy item lifting', 'Decluttering assistance', 'Packing/unpacking (optional addon)', 'Careful handling of fragile items'],
+    image: 'https://placehold.co/800x500.png',
+    imageHint: 'moving furniture',
+  },
+  {
+    id: 'painting',
+    title: 'Painting Services',
+    icon: <PaintRoller className="h-12 w-12 text-primary" />,
+    shortDescription: 'Professional painting services to refresh your home or office, inside and out.',
+    longDescription: 'Give your space a new lease on life with our expert painting services. We handle everything from prep work to the final coat, using high-quality paints for a durable and beautiful finish. Whether it\'s a single room or a full exterior, we deliver meticulous results.',
+    features: ['Interior wall and ceiling painting', 'Exterior surface painting', 'Trim and door painting', 'Surface preparation (sanding, priming)', 'Color consultation available'],
+    image: 'https://placehold.co/800x500.png',
+    imageHint: 'painting wall',
+  },
+  {
+    id: 'plumbing',
+    title: 'Plumbing Services',
+    icon: <Wrench className="h-12 w-12 text-primary" />,
+    shortDescription: 'Reliable plumbing solutions for leaks, installations, and repairs.',
+    longDescription: 'From leaky faucets to new fixture installations, our experienced plumbers provide prompt and reliable service. We tackle a wide range of plumbing issues to ensure your systems are running smoothly and efficiently, preventing costly water damage.',
+    features: ['Leak detection and repair', 'Faucet and fixture installation/repair', 'Toilet repair and installation', 'Drain cleaning', 'Pipe repair'],
+    image: 'https://placehold.co/800x500.png',
+    imageHint: 'plumber tools',
+  },
+  {
+    id: 'tiles-fitting',
+    title: 'Tiles Fitting & Repair',
+    icon: <Grid className="h-12 w-12 text-primary" />,
+    shortDescription: 'Expert tile installation and repair for floors, walls, and backsplashes.',
+    longDescription: 'Enhance the beauty and durability of your spaces with our professional tile fitting services. We work with ceramic, porcelain, stone, and other tile types for flawless installations in kitchens, bathrooms, and more. We also handle tile repairs and replacements.',
+    features: ['Floor and wall tiling', 'Backsplash installation', 'Grout work and sealing', 'Tile repair and replacement', 'Variety of tile materials'],
+    image: 'https://placehold.co/800x500.png',
+    imageHint: 'tiling floor',
   }
 ];
 
@@ -56,9 +96,9 @@ export default function ServicesPage() {
     <div className="py-12 md:py-20 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <section className="text-center mb-16">
-          <h1 className="text-4xl sm:text-5xl font-bold text-primary mb-4">Our Cleaning Services</h1>
+          <h1 className="text-4xl sm:text-5xl font-bold text-primary mb-4">Our Services</h1>
           <p className="text-lg sm:text-xl text-foreground/80 max-w-3xl mx-auto">
-            Discover our comprehensive range of professional cleaning solutions designed to meet your every need, ensuring a spotless and healthy environment.
+            Discover our comprehensive range of professional cleaning, maintenance, and home improvement solutions designed to meet your every need.
           </p>
         </section>
 
@@ -97,9 +137,9 @@ export default function ServicesPage() {
         </div>
 
         <section className="text-center mt-20 py-12 bg-primary/10 rounded-xl">
-          <h2 className="text-3xl font-semibold text-foreground mb-6">Ready for a Cleaner Space?</h2>
+          <h2 className="text-3xl font-semibold text-foreground mb-6">Ready for a Better Space?</h2>
           <p className="text-lg text-foreground/70 max-w-xl mx-auto mb-8">
-            Let CleanSweep take care of the cleaning so you can focus on what matters most.
+            Let CleanSweep take care of the hard work so you can focus on what matters most.
           </p>
           <Button size="xl" asChild className="rounded-full text-lg px-10 py-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
             <Link href="/book-now">Get Your Free Quote Today</Link>
