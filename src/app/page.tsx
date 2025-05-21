@@ -18,21 +18,21 @@ const services = [
     description: 'Comprehensive cleaning for homes of all sizes. We leave your space spotless and fresh.',
     icon: <HomeIcon className="h-10 w-10 text-primary mb-4" />,
     image: 'https://placehold.co/600x400.png',
-    imageHint: 'clean house'
+    imageHint: 'Indian house'
   },
   {
     title: 'Painting Services',
     description: 'Professional interior and exterior painting to refresh your home or office.',
     icon: <PaintRoller className="h-10 w-10 text-primary mb-4" />,
     image: 'https://placehold.co/600x400.png',
-    imageHint: 'painting wall'
+    imageHint: 'Indian painting'
   },
   {
     title: 'Plumbing Solutions',
     description: 'Reliable plumbing repairs and installations, from leaky faucets to fixture upgrades.',
     icon: <Wrench className="h-10 w-10 text-primary mb-4" />,
     image: 'https://placehold.co/600x400.png',
-    imageHint: 'plumber tools'
+    imageHint: 'Indian plumber'
   },
 ];
 
@@ -56,7 +56,7 @@ export default function HomePage() {
             Experience a <span className="text-primary">Better Home</span>, Effortlessly
           </h1>
           <p className="text-lg sm:text-xl text-foreground/80 max-w-2xl mx-auto mb-10">
-            CleanSweep offers premium home services tailored to your needs. Enjoy a pristine and well-maintained living space without lifting a finger.
+            CleanSweep Home Services offers premium home services tailored to your needs. Enjoy a pristine and well-maintained living space without lifting a finger.
           </p>
           <Button size="lg" asChild className="rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 px-10 py-6 text-lg">
             <Link href="/book-now">Book Your Service Today</Link>
@@ -68,7 +68,7 @@ export default function HomePage() {
               width={1200} 
               height={600}
               className="rounded-xl shadow-2xl mx-auto"
-              data-ai-hint="family home"
+              data-ai-hint="Indian family"
               priority
             />
           </div>
@@ -125,11 +125,11 @@ export default function HomePage() {
                 width={600} 
                 height={500}
                 className="rounded-xl shadow-xl"
-                data-ai-hint="team working home"
+                data-ai-hint="Indian team"
               />
             </div>
             <div className="lg:w-1/2">
-              <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">Why Choose CleanSweep?</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">Why Choose CleanSweep Home Services?</h2>
               <p className="text-lg text-foreground/70 mb-8">
                 We are committed to providing an exceptional service experience with every visit. Here’s what sets us apart:
               </p>
@@ -161,7 +161,7 @@ export default function HomePage() {
                     <Star key={starIdx} className="h-5 w-5 text-yellow-400 fill-yellow-400" />
                   ))}
                 </div>
-                <p className="text-foreground/80 mb-4 italic">"CleanSweep did an amazing job! My house has never been cleaner, and they also fixed a leaky faucet. Highly recommend their services."</p>
+                <p className="text-foreground/80 mb-4 italic">"CleanSweep Home Services did an amazing job! My house has never been cleaner, and they also fixed a leaky faucet. Highly recommend their services."</p>
                 <p className="font-semibold text-foreground">- Client Name {i}</p>
               </Card>
             ))}

@@ -24,7 +24,7 @@ export default function AboutPage() {
             width={1200} 
             height={500}
             className="rounded-xl shadow-xl mx-auto"
-            data-ai-hint="diverse team smiling"
+            data-ai-hint="Indian team"
           />
         </section>
 
@@ -45,7 +45,7 @@ export default function AboutPage() {
               width={600} 
               height={400}
               className="rounded-lg shadow-lg"
-              data-ai-hint="friendly person"
+              data-ai-hint="Indian person"
             />
           </div>
         </section>
@@ -84,7 +84,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
             {[1,2,3,4].map(i => (
                  <div key={i} className="flex flex-col items-center">
-                    <Image src={`https://placehold.co/200x200.png`} alt={`Team member ${i}`} width={150} height={150} className="rounded-full mb-2 shadow-md" data-ai-hint="professional portrait"/>
+                    <Image src={`https://placehold.co/200x200.png`} alt={`Team member ${i}`} width={150} height={150} className="rounded-full mb-2 shadow-md" data-ai-hint="Indian portrait"/>
                     <h4 className="font-semibold text-foreground">Team Member {i}</h4>
                     <p className="text-sm text-primary">Service Specialist</p>
                  </div>
