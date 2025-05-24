@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -17,7 +18,7 @@ const services = [
     title: 'Residential Cleaning',
     description: 'Comprehensive cleaning for homes of all sizes. We leave your space spotless and fresh.',
     icon: <HomeIcon className="h-10 w-10 text-primary mb-4" />,
-    image: 'https://placehold.co/600x400.png',
+    image: '/images/residential.jpg', // Corrected path
     imageHint: 'Indian house'
   },
   {
