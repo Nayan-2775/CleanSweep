@@ -16,7 +16,7 @@ const serviceDetails = [
     shortDescription: 'Comprehensive cleaning for homes of all sizes. We create a healthy and comfortable living environment for you and your family.',
     longDescription: 'Our residential cleaning services cover everything from dusting and vacuuming to kitchen and bathroom sanitization. We offer regular cleaning schedules (weekly, bi-weekly, monthly) as well as one-time deep cleans. Our team uses eco-friendly products to ensure your home is not only clean but also safe.',
     features: ['Kitchen Cleaning (surfaces, sink, microwave)', 'Bathroom Sanitization (toilet, shower, sink)', 'Dusting all surfaces', 'Vacuuming and Mopping floors', 'Bedroom Tidying'],
-    image: 'https://placehold.co/800x500.png',
+    image: '/images/residential.jpg',
     imageHint: 'Indian livingroom',
   },
   {
