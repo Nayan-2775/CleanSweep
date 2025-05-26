@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
@@ -8,45 +9,92 @@ export const metadata = {
   description: 'Find the perfect plan for your home cleaning, maintenance, or improvement needs with CleanSweep Home Services. Transparent pricing and exceptional value.',
 };
 
-const pricingPlans = [
+interface PriceTier {
+  size: string;
+  price: string;
+}
+
+interface PricingPlan {
+  name: string;
+  price?: string; // For single price plans
+  priceType: 'single' | 'tiered' | 'custom';
+  tiers?: PriceTier[]; // For tiered price plans
+  frequency: string;
+  features: string[];
+  popular: boolean;
+  cta: string;
+  planId: string; // Used for linking to book-now page
+}
+
+const pricingPlans: PricingPlan[] = [
   {
-    name: 'Standard Clean',
-    price: '$129',
+    name: 'Residential Cleaning', // Formerly Standard Clean
+    priceType: 'tiered',
+    tiers: [
+      { size: '1 BHK', price: '$99' },
+      { size: '2 BHK', price: '$149' },
+      { size: '3 BHK', price: '$199' },
+      { size: 'Villa / Larger', price: 'Custom Quote' },
+    ],
     frequency: 'Per Visit',
     features: [
-      'General dusting & wiping',
-      'Vacuuming & mopping floors',
-      'Kitchen surfaces & sink',
-      'Bathroom sanitization',
-      'Ideal for regular upkeep',
+      'General dusting & wiping surfaces',
+      'Vacuuming & mopping all floors',
+      'Kitchen counters, sink, exterior appliances',
+      'Bathroom sanitization (toilet, shower, sink)',
+      'Ideal for regular home upkeep',
     ],
-    popular: true, // Keep one popular for visual balance
-    cta: 'Book Standard Clean',
-    planId: 'Standard Clean'
+    popular: true,
+    cta: 'Book Residential Clean',
+    planId: 'Standard Clean' // Maps to serviceType "Standard Clean"
   },
   {
     name: 'Deep Clean',
     price: '$249',
+    priceType: 'single',
     frequency: 'Per Visit',
     features: [
-      'All Standard Clean features',
-      'Inside oven & refrigerator',
-      'Baseboards & window sills',
-      'Detailed grout cleaning',
-      'Perfect for a thorough refresh',
+      'All Residential Clean features',
+      'Inside oven & refrigerator cleaning',
+      'Detailed baseboard & window sill cleaning',
+      'Thorough grout cleaning in bathrooms',
+      'Perfect for a comprehensive refresh',
     ],
     popular: false,
     cta: 'Book Deep Clean',
     planId: 'Deep Clean'
   },
   {
+    name: 'Room Shifting',
+    priceType: 'tiered',
+    tiers: [
+        { size: '1 BHK / Studio', price: '$79' },
+        { size: '2 BHK Apartment', price: '$129' },
+        { size: '3 BHK Apartment', price: '$179' },
+        { size: 'Villa / Full House', price: 'Custom Quote' },
+    ],
+    frequency: 'Per Project',
+    features: [
+        'Careful furniture rearrangement',
+        'Heavy item lifting & moving',
+        'Within-home or local area shifting',
+        'Basic assembly/disassembly included',
+        'Protection for floors & furniture',
+    ],
+    popular: false,
+    cta: 'Book Room Shifting',
+    planId: 'Room Shifting'
+  },
+  {
     name: 'Commercial Clean',
     price: 'Custom',
+    priceType: 'custom',
     frequency: 'Tailored to Your Needs',
     features: [
       'Customized cleaning schedule',
       'Office & common area cleaning',
-      'Restroom sanitization',
+      'Restroom sanitization & restocking',
+      'Floor care & trash removal',
       'Scalable for any business size',
     ],
     popular: false,
@@ -56,12 +104,14 @@ const pricingPlans = [
   {
     name: 'Painting Services',
     price: 'Custom',
+    priceType: 'custom',
     frequency: 'Per Project',
     features: [
       'Interior & exterior painting',
-      'Surface preparation',
-      'Trim and detail work',
+      'Detailed surface preparation',
+      'Trim, door, and window painting',
       'Color consultation available',
+      'High-quality paints used',
     ],
     popular: false,
     cta: 'Quote for Painting',
@@ -70,30 +120,34 @@ const pricingPlans = [
   {
     name: 'Plumbing Services',
     price: 'Custom',
+    priceType: 'custom',
     frequency: 'Per Job',
     features: [
       'Leak repairs, fixture installation',
       'Drain cleaning, pipe repair',
+      'Toilet & faucet services',
       'Emergency services option',
-      'Experienced plumbers',
+      'Experienced & certified plumbers',
     ],
     popular: false,
     cta: 'Quote for Plumbing',
     planId: 'Plumbing Services'
   },
   {
-    name: 'Handyman Services', // Broader category for Tiles & Room Shifting
+    name: 'Handyman Services',
     price: 'Custom',
+    priceType: 'custom',
     frequency: 'Per Project/Hour',
     features: [
       'Tiles fitting & repair',
-      'Room shifting & furniture assembly',
-      'General repairs & installations',
-      'Custom home tasks',
+      'General home repairs & installations',
+      'Fixture and fitting replacements',
+      'Furniture assembly',
+      'Custom home tasks - just ask!',
     ],
     popular: false,
     cta: 'Quote for Handyman Tasks',
-    planId: 'Custom Cleaning' // Maps to Custom Cleaning in booking form for now or a new one
+    planId: 'Custom Cleaning' // Maps to generic custom booking
   },
 ];
 
@@ -121,13 +175,30 @@ export default function PricingPage() {
               )}
               <CardHeader className="text-center pt-10">
                 <CardTitle className="text-2xl font-bold text-foreground mb-2">{plan.name}</CardTitle>
-                <CardDescription className="text-4xl font-extrabold text-primary mb-1">{plan.price}</CardDescription>
+                <CardDescription className="text-4xl font-extrabold text-primary mb-1">
+                  {plan.priceType === 'tiered' && plan.tiers ? plan.tiers[0].price.replace('Custom Quote', 'Quote') : plan.price}
+                  {plan.priceType === 'tiered' && !plan.tiers?.[0].price.toLowerCase().includes('quote') && plan.tiers?.[0].price.startsWith('$') ? <span className="text-2xl font-semibold"> onwards</span> : ''}
+                </CardDescription>
                 <p className="text-sm text-foreground/70">{plan.frequency}</p>
               </CardHeader>
               <CardContent className="flex-grow">
+                {plan.priceType === 'tiered' && plan.tiers && (
+                  <>
+                    <h4 className="text-md font-semibold mb-2 text-foreground">Pricing Tiers:</h4>
+                    <ul className="space-y-1 mb-4 text-sm text-foreground/80">
+                      {plan.tiers.map(tier => (
+                        <li key={tier.size} className="flex justify-between">
+                          <span>{tier.size}:</span>
+                          <span className="font-medium">{tier.price}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {plan.features.length > 0 && <h4 className="text-md font-semibold mt-3 mb-2 text-foreground">Service Includes:</h4>}
+                  </>
+                )}
                 <ul className="space-y-3">
                   {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2 text-foreground/80">
+                    <li key={feature} className="flex items-start gap-2 text-foreground/80 text-sm">
                       <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                       <span>{feature}</span>
                     </li>
@@ -157,8 +228,8 @@ export default function PricingPage() {
           <h2 className="text-3xl font-semibold text-foreground mb-6">Frequently Asked Questions</h2>
           <div className="max-w-2xl mx-auto text-left space-y-4">
             <div>
-              <h3 className="font-semibold text-lg text-foreground">What's included in a standard clean?</h3>
-              <p className="text-foreground/70 text-sm">Our standard clean covers all essential areas: dusting, wiping surfaces, vacuuming/mopping, kitchen (countertops, sink, exterior appliances), and bathroom sanitization.</p>
+              <h3 className="font-semibold text-lg text-foreground">What's included in a residential clean?</h3>
+              <p className="text-foreground/70 text-sm">Our residential clean covers all essential areas: dusting, wiping surfaces, vacuuming/mopping, kitchen (countertops, sink, exterior appliances), and bathroom sanitization. Pricing varies by home size (BHK).</p>
             </div>
              <div>
               <h3 className="font-semibold text-lg text-foreground">Do you provide supplies for all services?</h3>

@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -14,8 +15,8 @@ const serviceDetails = [
     title: 'Residential Cleaning',
     icon: <HomeIcon className="h-12 w-12 text-primary" />,
     shortDescription: 'Comprehensive cleaning for homes of all sizes. We create a healthy and comfortable living environment for you and your family.',
-    longDescription: 'Our residential cleaning services cover everything from dusting and vacuuming to kitchen and bathroom sanitization. We offer regular cleaning schedules (weekly, bi-weekly, monthly) as well as one-time deep cleans. Our team uses eco-friendly products to ensure your home is not only clean but also safe.',
-    features: ['Kitchen Cleaning (surfaces, sink, microwave)', 'Bathroom Sanitization (toilet, shower, sink)', 'Dusting all surfaces', 'Vacuuming and Mopping floors', 'Bedroom Tidying'],
+    longDescription: 'Our residential cleaning services cover everything from dusting and vacuuming to kitchen and bathroom sanitization. We offer regular cleaning schedules (weekly, bi-weekly, monthly) as well as one-time deep cleans. Our team uses eco-friendly products to ensure your home is not only clean but also safe. Pricing varies based on the size of your home (e.g., 1BHK, 2BHK, Villa). Please see our pricing page or contact us for a detailed quote.',
+    features: ['Kitchen Cleaning (surfaces, sink, microwave)', 'Bathroom Sanitization (toilet, shower, sink)', 'Dusting all surfaces', 'Vacuuming and Mopping floors', 'Bedroom Tidying', 'Customizable plans available'],
     image: '/images/residential.jpg',
     imageHint: 'Indian livingroom',
   },
@@ -26,7 +27,7 @@ const serviceDetails = [
     shortDescription: 'Reliable and efficient cleaning for offices, retail spaces, and other business establishments. Maintain a professional and hygienic workspace.',
     longDescription: 'CleanSweep Home Services provides tailored commercial cleaning solutions to fit your business needs and schedule. We understand the importance of a clean and presentable workspace for both your employees and clients. Our services include office cleaning, retail store cleaning, medical facility cleaning, and more, all performed with minimal disruption to your operations.',
     features: ['Office Cubicle & Desk Cleaning', 'Restroom Sanitization & Restocking', 'Trash Removal & Recycling', 'Floor Care (carpet, hard floors)', 'Common Area & Lobby Cleaning'],
-    image: 'https://placehold.co/800x500.png',
+    image: '/images/commercial.jpeg',
     imageHint: 'Indian office',
   },
   {
@@ -36,7 +37,7 @@ const serviceDetails = [
     shortDescription: 'Thorough top-to-bottom cleaning for a truly pristine environment. Ideal for move-ins, move-outs, or seasonal cleaning.',
     longDescription: 'Our deep cleaning service is an intensive clean designed to get your space to a high standard of cleanliness. It includes all aspects of a standard clean plus detailed attention to areas often overlooked. This is perfect for preparing a home for sale, after renovations, or just for a comprehensive refresh.',
     features: ['Inside Ovens & Refrigerators', 'Baseboard & Trim Cleaning', 'Window Sills & Blinds', 'Light Fixtures & Ceiling Fans', 'Detailed Grout Cleaning'],
-    image: 'https://placehold.co/800x500.png',
+    image: '/images/deep.jpg',
     imageHint: 'Indian cleaning',
   },
   {
@@ -46,7 +47,7 @@ const serviceDetails = [
     shortDescription: 'Custom cleaning solutions for specific needs, such as post-construction cleanup, event cleaning, or upholstery care.',
     longDescription: 'Do you have unique cleaning requirements? CleanSweep Home Services offers specialty cleaning services to tackle challenging tasks. From post-construction debris removal to pre/post-event cleanup and detailed upholstery and carpet care, our skilled team is equipped to handle it all with precision and care.',
     features: ['Post-Construction Cleaning', 'Event Pre & Post Cleaning', 'Upholstery & Carpet Cleaning', 'Window Washing (Interior/Exterior)', 'Customized Cleaning Plans'],
-    image: 'https://placehold.co/800x500.png',
+    image: '/images/speciality.jpg',
     imageHint: 'Indian equipment',
   },
   {
@@ -54,9 +55,9 @@ const serviceDetails = [
     title: 'Room Shifting',
     icon: <Move className="h-12 w-12 text-primary" />,
     shortDescription: 'Efficient and careful room shifting services to help you rearrange your space with ease.',
-    longDescription: 'Whether you\'re reorganizing your home, preparing for a new furniture delivery, or just need help moving heavy items, our room shifting service provides the muscle and care you need. We handle your belongings with utmost respect, ensuring a smooth and stress-free rearrangement.',
-    features: ['Furniture rearrangement', 'Heavy item lifting', 'Decluttering assistance', 'Packing/unpacking (optional addon)', 'Careful handling of fragile items'],
-    image: 'https://placehold.co/800x500.png',
+    longDescription: 'Whether you\'re reorganizing your home, preparing for a new furniture delivery, or just need help moving heavy items, our room shifting service provides the muscle and care you need. We handle your belongings with utmost respect, ensuring a smooth and stress-free rearrangement. Pricing depends on the scope of work, number of items, and home size (e.g., 1BHK, 2BHK). Check our pricing page or request a quote.',
+    features: ['Furniture rearrangement within home/apartment', 'Heavy item lifting and placement', 'Assistance with decluttering during shifting', 'Careful handling of fragile items', 'Service for all home sizes (BHK-based pricing)'],
+    image: '/images/shifting.jpg',
     imageHint: 'Indian moving',
   },
   {
@@ -64,9 +65,9 @@ const serviceDetails = [
     title: 'Painting Services',
     icon: <PaintRoller className="h-12 w-12 text-primary" />,
     shortDescription: 'Professional painting services to refresh your home or office, inside and out.',
-    longDescription: 'Give your space a new lease on life with our expert painting services. We handle everything from prep work to the final coat, using high-quality paints for a durable and beautiful finish. Whether it\'s a single room or a full exterior, we deliver meticulous results.',
+    longDescription: 'Give your space a new lease on life with our expert painting services. We handle everything from prep work (sanding, priming) to the final coat, using high-quality paints for a durable and beautiful finish. Whether it\'s a single room or a full exterior, we deliver meticulous results tailored to your preferences.',
     features: ['Interior wall and ceiling painting', 'Exterior surface painting', 'Trim and door painting', 'Surface preparation (sanding, priming)', 'Color consultation available'],
-    image: 'https://placehold.co/800x500.png',
+    image: '/images/paint.jpg',
     imageHint: 'Indian painting',
   },
   {
@@ -74,9 +75,9 @@ const serviceDetails = [
     title: 'Plumbing Services',
     icon: <Wrench className="h-12 w-12 text-primary" />,
     shortDescription: 'Reliable plumbing solutions for leaks, installations, and repairs.',
-    longDescription: 'From leaky faucets to new fixture installations, our experienced plumbers provide prompt and reliable service. We tackle a wide range of plumbing issues to ensure your systems are running smoothly and efficiently, preventing costly water damage.',
-    features: ['Leak detection and repair', 'Faucet and fixture installation/repair', 'Toilet repair and installation', 'Drain cleaning', 'Pipe repair'],
-    image: 'https://placehold.co/800x500.png',
+    longDescription: 'From leaky faucets to new fixture installations, our experienced plumbers provide prompt and reliable service. We tackle a wide range of plumbing issues to ensure your systems are running smoothly and efficiently, preventing costly water damage and ensuring your comfort.',
+    features: ['Leak detection and repair', 'Faucet and fixture installation/repair', 'Toilet repair and installation', 'Drain cleaning and unblocking', 'Pipe repair and replacement'],
+    image: '/images/plumber.jpg',
     imageHint: 'Indian plumber',
   },
   {
@@ -84,9 +85,9 @@ const serviceDetails = [
     title: 'Tiles Fitting & Repair',
     icon: <Grid className="h-12 w-12 text-primary" />,
     shortDescription: 'Expert tile installation and repair for floors, walls, and backsplashes.',
-    longDescription: 'Enhance the beauty and durability of your spaces with our professional tile fitting services. We work with ceramic, porcelain, stone, and other tile types for flawless installations in kitchens, bathrooms, and more. We also handle tile repairs and replacements.',
-    features: ['Floor and wall tiling', 'Backsplash installation', 'Grout work and sealing', 'Tile repair and replacement', 'Variety of tile materials'],
-    image: 'https://placehold.co/800x500.png',
+    longDescription: 'Enhance the beauty and durability of your spaces with our professional tile fitting services. We work with ceramic, porcelain, stone, and other tile types for flawless installations in kitchens, bathrooms, and more. We also handle tile repairs, replacements, and grouting.',
+    features: ['Floor and wall tiling', 'Backsplash installation', 'Grout work and sealing', 'Tile repair and replacement', 'Variety of tile materials supported'],
+    image: '/images/tiles.jpg',
     imageHint: 'Indian tiling',
   }
 ];

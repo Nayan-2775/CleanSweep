@@ -25,14 +25,14 @@ const services = [
     title: 'Painting Services',
     description: 'Professional interior and exterior painting to refresh your home or office.',
     icon: <PaintRoller className="h-10 w-10 text-primary mb-4" />,
-    image: 'https://placehold.co/600x400.png',
+    image: '/images/paint.jpg',
     imageHint: 'Indian painting'
   },
   {
     title: 'Plumbing Solutions',
     description: 'Reliable plumbing repairs and installations, from leaky faucets to fixture upgrades.',
     icon: <Wrench className="h-10 w-10 text-primary mb-4" />,
-    image: 'https://placehold.co/600x400.png',
+    image: '/images/plumber.jpg',
     imageHint: 'Indian plumber'
   },
 ];
@@ -64,7 +64,7 @@ export default function HomePage() {
           </Button>
           <div className="mt-12">
             <Image 
-              src="https://placehold.co/1200x600.png" 
+              src="/images/family.jpg" 
               alt="Happy family in a clean and well-maintained home" 
               width={1200} 
               height={600}
@@ -121,7 +121,7 @@ export default function HomePage() {
           <div className="flex flex-col lg:flex-row items-center gap-12">
             <div className="lg:w-1/2">
               <Image 
-                src="https://placehold.co/600x500.png" 
+                src="/images/services.jpg" 
                 alt="CleanSweep professionals at work" 
                 width={600} 
                 height={500}

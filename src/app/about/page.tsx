@@ -19,7 +19,7 @@ export default function AboutPage() {
 
         <section className="mb-16">
           <Image 
-            src="https://placehold.co/1200x500.png" 
+            src="/images/workingTo.jpg" 
             alt="CleanSweep team working together" 
             width={1200} 
             height={500}
@@ -40,7 +40,7 @@ export default function AboutPage() {
           </div>
           <div>
             <Image 
-              src="https://placehold.co/600x400.png" 
+              src="/images/founder.jpeg" 
               alt="Founder of CleanSweep" 
               width={600} 
               height={400}
